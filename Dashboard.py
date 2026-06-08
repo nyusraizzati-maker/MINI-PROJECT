@@ -24,7 +24,7 @@ st.subheader("Raw Data")
 st.write(df)
 
 #pie chart
-st.subheader("Pie Chart ")
+st.subheader("Distribution of Health Status")
 pie_column = st.selectbox("Choose a column for Pie Chart", df.columns)
 
 # Count values for the selected column
@@ -43,7 +43,7 @@ st.pyplot(fig)
 
 
 # --- Interactive Plotly Histogram ---
-st.subheader("Interactive Histogram (Plotly)")
+st.subheader("Daily Calorie Consumed")
 column_plotly = st.selectbox("Choose a column (Plotly)", df.columns)
 fig_plotly = px.histogram(df, x=column_plotly,
                           color_discrete_sequence=["purple"])
@@ -52,7 +52,7 @@ st.plotly_chart(fig_plotly, use_container_width=True)
 
 
 # --- Group Comparison with Bar Chart ---
-st.subheader("Group Comparison (Bar Chart)")
+st.subheader("Average Calorie Requirement by Activity Level")
 
 group_column = st.selectbox("Choose a grouping column", df.columns)
 value_column = st.selectbox("Choose a value column", df.columns)
@@ -72,7 +72,7 @@ if group_column and value_column:
     st.plotly_chart(fig_bar, use_container_width=True)
 
 # --- Grouped Bar Chart for Multiple Properties ---
-st.subheader("Grouped Bar Chart Comparison")
+st.subheader("Average Nutrient Intake by Diet Type ")
 
 # Use unique keys for widgets
 group_column = st.selectbox(
@@ -114,17 +114,6 @@ if group_column and value_columns:
     st.plotly_chart(fig_grouped_bar, use_container_width=True)
 
 
-# --- Interactive Plotly Scatter ---
-st.subheader("Interactive Scatter Plot (Plotly)")
-x_column_plotly = st.selectbox("Choose x-axis (Plotly)", df.columns)
-y_column_plotly = st.selectbox("Choose y-axis (Plotly)", df.columns)
-fig_scatter = px.scatter(df, x=x_column_plotly, y=y_column_plotly,
-                          # if 'sex' column exists
-                         color_discrete_sequence=["yellow", "red"])
-st.plotly_chart(fig_scatter, use_container_width=True)
 
 
-
-#fig = px.scatter(df, x=x_column, y = y_column,color ='sex' , color_discrete_sequence= ['yellow', 'red'])
-#st.plotly_chart(fig)
 
